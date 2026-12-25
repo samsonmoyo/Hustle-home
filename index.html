@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2b">
+<title>Hustle & Home</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--line:#2a3b55;--text:#f4f7fb;--muted:#a8b5c8;--gold:#f4b942;--green:#42d392;--red:#ff7777;--blue:#70b7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#080e19 65%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 18px 16px;background:#101a2b;border-bottom:1px solid var(--line)}.top{position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#f28c38);display:grid;place-items:center;color:#172033;font-weight:900;font-size:21px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.settings{display:flex;gap:8px;margin-top:14px}.settings select{flex:1}
+nav{display:flex;gap:7px;padding:12px 14px;overflow:auto;background:#0d1727;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:22px;padding:9px 13px;font-weight:650}
+nav button.active{background:var(--gold);color:#182235;border-color:var(--gold)}
+main{max-width:850px;margin:auto;padding:16px 14px 45px}.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:5px 0 4px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px}
+.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.stat strong{display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere}
+.card h3{font-size:16px;margin:0 0 12px}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#0c1626;color:var(--text);font:inherit;min-width:0}
+textarea{min-height:70px;resize:vertical}.full{grid-column:1/-1}
+button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:11px 14px;font-weight:750;font:inherit;cursor:pointer}
+button.primary{background:var(--gold);color:#172033}button.secondary{background:#263953;color:var(--text);border:1px solid var(--line)}button.danger{background:#48252d;color:#ffd6d6;border:1px solid #74404a}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hint{font-size:12px;color:var(--muted);margin:9px 0 0}
+.item{padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.item:first-of-type{border-top:0}.item b{display:block}.item small{color:var(--muted)}.amount{font-weight:750;text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#263953;color:#c9d9ed;font-size:11px}
+.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
+.notice{background:#182b3d;border-left:3px solid var(--blue);padding:11px 12px;border-radius:8px;color:#d4e2f2;font-size:12px;margin:10px 0}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+footer{text-align:center;color:#7f8da3;font-size:11px;padding:18px}
+@media(max-width:480px){.grid{gap:8px}.stat{padding:11px}.stat strong{font-size:18px}.fieldgrid{grid-template-columns:1fr}.full{grid-column:auto}header{padding-top:16px}}
+</style>
+</head>
+<body>
+<div class="top">
+<header>
+ <div class="brand"><div class="logo">H+</div><div><h1>Hustle & Home</h1><p>Make every rand and dollar work harder.</p></div></div>
+ <div class="settings">
+  <select id="country" aria-label="Country"><option value="ZA">South Africa</option><option value="ZW">Zimbabwe</option></select>
+  <select id="currency" aria-label="Currency"><option value="ZAR">ZAR · Rand</option><option value="USD">USD · US dollar</option><option value="ZiG">ZiG · Zimbabwe Gold</option></select>
+  <select id="area" aria-label="Area"><option>Strand</option><option>Somerset West</option><option>Gordon's Bay</option><option>Cape Town</option><option>Masvingo</option><option>Gutu</option><option>Other</option></select>
+ </div>
+</header>
+<nav>
+ <button class="active" data-page="home">Home</button><button data-page="power">Electricity & Solar</button><button data-page="shifts">Shift & Hustle</button><button data-page="prices">Price Board</button><button data-page="bulk">Bulk Buying</button>
+</nav>
+</div>
+<main>
+<section id="home" class="page active">
+ <h2>Your household & hustle hub</h2><p class="sub">A simple place to track what comes in, what goes out, and where you can save.</p>
+ <div class="grid">
+  <div class="stat"><small>Electricity entries</small><strong id="homeTokens">0</strong></div>
+  <div class="stat"><small>Shift take-home this month</small><strong id="homePay">—</strong></div>
+  <div class="stat"><small>Price notes saved</small><strong id="homePrices">0</strong></div>
+  <div class="stat"><small>Bulk groups started</small><strong id="homeBulk">0</strong></div>
+ </div>
+ <div class="card"><h3>Quick start</h3><div class="actions">
+  <button class="primary" onclick="go('power')">Log electricity</button><button class="secondary" onclick="go('shifts')">Add a shift</button><button class="secondary" onclick="go('prices')">Add a price</button>
+ </div><p class="hint">Choose your country, currency and area above. Your records stay in this browser on this device.</p></div>
+ <div class="notice"><b>Community features:</b> Price Board and Bulk Buying are local notebooks in this first prototype. Other people will only see your posts once we connect a shared online database.</div>
+ <div class="card"><h3>Built for two markets</h3><p class="sub" style="margin:0">South Africa pilot: Strand and greater Cape Town. Zimbabwe setup is included for the next rollout. No automatic currency conversion is used.</p></div>
+</section>
+
+<section id="power" class="page">
+ <h2>Electricity & Solar</h2><p class="sub">Track prepaid purchases, estimate consumption and test a solar system's payback.</p>
+ <div class="grid">
+  <div class="stat"><small>Latest effective rate</small><strong id="effectiveRate">—</strong></div>
+  <div class="stat"><small>Estimated days remaining</small><strong id="daysLeft">—</strong></div>
+  <div class="stat"><small>Latest meter balance</small><strong id="meterBalance">—</strong></div>
+  <div class="stat"><small>Units bought this month</small><strong id="monthUnits">0</strong></div>
+ </div>
+ <div class="card"><h3>Log a purchase or meter reading</h3>
+  <div class="fieldgrid">
+   <div><label>Amount paid (leave empty for a reading only)</label><input id="tokenCost" type="number" min="0" step=".01" placeholder="e.g. 100"></div>
+   <div><label>Units received (kWh)</label><input id="tokenUnits" type="number" min="0" step=".01" placeholder="e.g. 16"></div>
+   <div><label>Meter balance now (kWh)</label><input id="tokenBalance" type="number" min="0" step=".01" placeholder="Optional"></div>
+   <div><label>Daily usage (kWh)</label><input id="dailyUse" type="number" min="0" step=".01" placeholder="Optional"></div>
+  </div><div class="actions"><button class="primary" onclick="addToken()">Save</button></div>
+  <p class="hint">Enter the meter balance after loading any token. If daily usage is blank, the app estimates it from readings on two different days.</p>
+ </div>
+ <div class="card"><h3>Recent prepaid history</h3><div id="tokenList" class="empty">No purchases logged yet.</div><div class="actions"><button class="secondary" onclick="exportCSV('tokens')">Export CSV</button><button class="danger" onclick="clearData('tokens')">Clear history</button></div></div>
+ <div class="card"><h3>Solar / backup payback calculator</h3><p class="hint">The starting figures and preset prices are examples. Use a real quote and your own tariff. A backup without solar panels does not save money.</p>
+  <div class="fieldgrid">
+   <div class="full"><label>System preset</label><select id="solarPreset" onchange="applyPreset()"><option value="0">Custom system</option><option value="9500">Trolley backup · R9,500 guide</option><option value="32000">Hybrid 3 kW · R32,000 guide</option><option value="58000">Hybrid 5 kW · R58,000 guide</option><option value="24000">Pump system · R24,000 guide</option></select></div>
+   <div><label>Installed cost</label><input id="solarCost" type="number" value="32000" min="0"></div>
+   <div><label>Grid energy offset per day (kWh)</label><input id="solarOffset" type="number" value="5" min="0" step=".1"></div>
+   <div><label>Grid tariff per kWh</label><input id="tariff" type="number" value="6.25" min="0" step=".01"></div>
+   <div><label>Annual tariff increase (%)</label><input id="hike" type="number" value="8" min="0" step=".1"></div>
+   <div><label>Days operating per year</label><input id="solarDays" type="number" value="330" min="1" max="366"></div>
+   <div><label>Annual maintenance cost</label><input id="maintenance" type="number" value="500" min="0"></div>
+  </div><div class="actions"><button class="primary" onclick="calcSolar()">Calculate payback</button></div>
+  <div class="grid" style="margin-top:12px"><div class="stat"><small>Daily gross saving</small><strong id="solarDaily">—</strong></div><div class="stat"><small>Simple payback</small><strong id="solarPayback">—</strong></div><div class="stat"><small>Year 1 net saving</small><strong id="solarYear">—</strong></div><div class="stat"><small>10-year net benefit*</small><strong id="solarTen">—</strong></div></div>
+  <p class="hint">*Illustrative estimate: assumes the entered daily offset displaces grid electricity, applies the annual tariff increase, and subtracts annual maintenance. Excludes financing, battery replacement, degradation and downtime. A water pump only counts as grid offset if it actually replaces electricity you would otherwise buy.</p>
+ </div>
+</section>
+
+<section id="shifts" class="page">
+ <h2>Shift & Hustle Tracker</h2><p class="sub">Know what you actually take home after transport and work-related costs.</p>
+ <div class="grid">
+  <div class="stat"><small>This month's gross pay</small><strong id="grossMonth">—</strong></div><div class="stat"><small>This month's take-home</small><strong id="netMonth">—</strong></div>
+  <div class="stat"><small>Shifts worked</small><strong id="workedMonth">0</strong></div><div class="stat"><small>Shifts cancelled</small><strong id="cancelMonth">0</strong></div>
+ </div>
+ <div class="card"><h3>Add a workday</h3><div class="fieldgrid">
+  <div><label>Date</label><input id="shiftDate" type="date"></div>
+  <div><label>Status</label><select id="shiftStatus"><option value="Worked">Worked</option><option value="Cancelled">Cancelled</option><option value="Rest day">Rest day</option></select></div>
+  <div><label>Gross pay</label><input id="shiftPay" type="number" min="0" step=".01" placeholder="0"></div>
+  <div><label>Transport cost</label><input id="shiftTransport" type="number" min="0" step=".01" placeholder="0"></div>
+  <div><label>Other work costs</label><input id="shiftOther" type="number" min="0" step=".01" placeholder="0"></div>
+  <div><label>Hours worked (optional)</label><input id="shiftHours" type="number" min="0" step=".5" placeholder="e.g. 8"></div>
+  <div class="full"><label>Employer / notes</label><input id="shiftNote" placeholder="Optional"></div>
+ </div><div class="actions"><button class="primary" onclick="addShift()">Save workday</button></div><p class="hint">Take-home is calculated as gross pay minus transport and other work costs. It is not a tax calculation.</p></div>
+ <div class="card"><h3>Work history</h3><div id="shiftList" class="empty">No workdays logged yet.</div><div class="actions"><button class="secondary" onclick="exportCSV('shifts')">Export CSV</button><button class="danger" onclick="clearData('shifts')">Clear history</button></div></div>
+</section>
+
+<section id="prices" class="page">
+ <h2>Local Price Board</h2><p class="sub">Build your own local price notebook for shops and everyday essentials.</p>
+ <div class="card"><h3>Add a price sighting</h3><div class="fieldgrid">
+  <div><label>Product</label><input id="priceProduct" placeholder="e.g. 10 kg mealie meal"></div>
+  <div><label>Price</label><input id="priceAmount" type="number" min="0" step=".01"></div>
+  <div><label>Shop / seller</label><input id="priceShop" placeholder="Shop name"></div>
+  <div><label>Area</label><select id="priceArea"><option>Strand</option><option>Somerset West</option><option>Gordon's Bay</option><option>Cape Town</option><option>Masvingo</option><option>Gutu</option><option>Other</option></select></div>
+  <div><label>Date checked</label><input id="priceDate" type="date"></div>
+  <div><label>Pack size / details</label><input id="priceSize" placeholder="e.g. 10 kg, 2 L"></div>
+ </div><div class="actions"><button class="primary" onclick="addPrice()">Save price</button></div></div>
+ <div class="card"><h3>Saved local prices</h3><div id="priceList" class="empty">No prices saved yet.</div><div class="actions"><button class="secondary" onclick="exportCSV('prices')">Export CSV</button><button class="danger" onclick="clearData('prices')">Clear prices</button></div></div>
+ <div class="notice">Prices are user-entered observations, not verified live specials. Always confirm price, stock and date with the shop.</div>
+</section>
+
+<section id="bulk" class="page">
+ <h2>Bulk Buying</h2><p class="sub">Create a group-buy idea and keep track of who is interested.</p>
+ <div class="card"><h3>Start a group-buy idea</h3><div class="fieldgrid">
+  <div><label>Product</label><input id="bulkProduct" placeholder="e.g. 20 kg rice bag"></div>
+  <div><label>Target group price</label><input id="bulkPrice" type="number" min="0" step=".01"></div>
+  <div><label>Target quantity</label><input id="bulkQty" type="number" min="1" step="1" placeholder="e.g. 10"></div>
+  <div><label>Area / collection point</label><input id="bulkArea" placeholder="e.g. Strand"></div>
+  <div class="full"><label>Notes</label><textarea id="bulkNotes" placeholder="Supplier, deadline, collection details..."></textarea></div>
+ </div><div class="actions"><button class="primary" onclick="addBulk()">Create idea</button></div></div>
+ <div class="card"><h3>My group-buy ideas</h3><div id="bulkList" class="empty">No group-buy ideas yet.</div><div class="actions"><button class="secondary" onclick="exportCSV('bulk')">Export CSV</button><button class="danger" onclick="clearData('bulk')">Clear ideas</button></div></div>
+ <div class="notice">This version tracks ideas on this device only. Do not collect deposits or promise a supplier price until the supplier, quantities, payment handling and collection arrangements are verified.</div>
+</section>
+<footer>Hustle & Home · Prototype v0.2 · Your data is stored in this browser on this device.</footer>
+</main>
+<script>
+const KEY='hustleHome_v01';
+let db={tokens:[],shifts:[],prices:[],bulk:[],settings:null};
+try{Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const $=id=>document.getElementById(id);
+const currency=()=> $('currency').value;
+const money=(n,c=currency())=>c==='ZiG'?'ZiG '+(Number(n)||0).toFixed(2):new Intl.NumberFormat(c==='ZAR'?'en-ZA':'en-US',{style:'currency',currency:c}).format(Number(n)||0);
+const curOf=x=>x.cur||'ZAR';
+const mine=a=>a.filter(x=>curOf(x)===currency());
+const del=(w,i)=>`<button class="danger" style="padding:4px 9px;margin-top:6px;font-size:11px" onclick="removeItem('${w}',${i})">Delete</button>`;
+function removeItem(w,i){if(confirm('Delete this entry?')){db[w].splice(i,1);save()}}
+const num=(id)=>Number($(id).value)||0;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function save(){db.settings={country:$('country').value,currency:currency(),area:$('area').value};try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('This browser could not save your data.')}render()}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('country').addEventListener('change',()=>{$('currency').value=$('country').value==='ZA'?'ZAR':'USD';save();calcSolar()});
+$('currency').addEventListener('change',()=>{save();calcSolar()});
+$('area').addEventListener('change',()=>{$('priceArea').value=$('area').value;save()});
+if(db.settings)['country','currency','area'].forEach(k=>$(k).value=db.settings[k]);
+$('shiftDate').value=today();$('priceDate').value=today();$('priceArea').value=$('area').value;
+function addToken(){const cost=num('tokenCost'),units=num('tokenUnits'),has=$('tokenBalance').value!=='';
+ const buy=$('tokenCost').value!==''||$('tokenUnits').value!=='';
+ if(buy&&(cost<=0||units<=0)){alert('For a purchase, enter both the amount paid and the units received.');return}
+ if(!buy&&!has){alert('Enter a purchase or a meter balance.');return}
+ db.tokens.unshift({date:today(),cost,units,balance:has?num('tokenBalance'):null,daily:$('dailyUse').value===''?null:num('dailyUse'),cur:currency()});
+ ['tokenCost','tokenUnits','tokenBalance','dailyUse'].forEach(x=>$(x).value='');save()}
+function addShift(){let status=$('shiftStatus').value,pay=num('shiftPay'),transport=num('shiftTransport'),other=num('shiftOther');if(status==='Worked'&&pay<=0){if(!confirm('Gross pay is zero. Save this workday anyway?'))return}db.shifts.unshift({date:$('shiftDate').value||today(),status,pay,transport,other,hours:num('shiftHours'),note:$('shiftNote').value,cur:currency()});['shiftPay','shiftTransport','shiftOther','shiftHours','shiftNote'].forEach(x=>$(x).value='');save()}
+function addPrice(){let product=$('priceProduct').value.trim(),amount=num('priceAmount');if(!product||amount<=0){alert('Enter a product and a price greater than zero.');return}db.prices.unshift({product,amount,shop:$('priceShop').value,area:$('priceArea').value,date:$('priceDate').value||today(),size:$('priceSize').value,cur:currency()});['priceProduct','priceAmount','priceShop','priceSize'].forEach(x=>$(x).value='');save()}
+function addBulk(){let product=$('bulkProduct').value.trim(),qty=num('bulkQty');if(!product||qty<=0){alert('Enter a product and target quantity.');return}db.bulk.unshift({product,price:num('bulkPrice'),qty,area:$('bulkArea').value||$('area').value,notes:$('bulkNotes').value,date:today(),interested:0,cur:currency()});['bulkProduct','bulkPrice','bulkQty','bulkArea','bulkNotes'].forEach(x=>$(x).value='');save()}
+function applyPreset(){let v=num('solarPreset');if(v)$('solarCost').value=v}
+function calcSolar(){let cost=num('solarCost'),offset=num('solarOffset'),tariff=num('tariff'),hike=num('hike')/100,days=num('solarDays'),maint=num('maintenance');if(cost<=0||tariff<0||days<=0){alert('Check the system cost, tariff and operating days.');return}let daily=offset*tariff,year1=daily*days-maint,acc=-cost;for(let y=0;y<10;y++)acc+=daily*days*Math.pow(1+hike,y)-maint;let pay=year1>0?cost/year1:null;$('solarDaily').textContent=money(daily);$('solarPayback').textContent=pay?pay.toFixed(1)+' years':'Not reached';$('solarYear').textContent=money(year1);$('solarTen').textContent=money(acc)}
+function powerStats(t){
+ const o={left:null,usage:null};const li=t.findIndex(x=>x.balance!==null);if(li<0)return o;
+ const last=t[li],after=t.slice(0,li).reduce((a,x)=>a+x.units,0);o.left=last.balance+after;
+ o.usage=(t.find(x=>x.daily>0)||{}).daily||null;
+ if(!o.usage){for(let j=li+1;j<t.length;j++){const b=t[j],days=(new Date(last.date)-new Date(b.date))/86400000;
+  if(b.balance!==null&&days>0){const bought=t.slice(li,j).reduce((a,x)=>a+x.units,0),used=b.balance+bought-last.balance;if(used>0)o.usage=used/days;break}}}
+ o.days=o.usage?Math.max(0,o.left/o.usage-(new Date(today())-new Date(last.date))/86400000):null;return o}
+function renderPower(){const t=db.tokens,p=mine(t).find(x=>x.units>0),s=powerStats(t);
+ $('effectiveRate').textContent=p?money(p.cost/p.units)+'/kWh':'—';
+ $('meterBalance').textContent=s.left!==null?s.left.toFixed(1)+' kWh':'—';
+ $('monthUnits').textContent=t.filter(x=>x.date.slice(0,7)===today().slice(0,7)).reduce((a,x)=>a+x.units,0).toFixed(1)+' kWh';
+ $('daysLeft').textContent=s.days!=null?s.days.toFixed(1)+' days':'—';
+ $('tokenList').innerHTML=t.length?t.slice(0,12).map((x,i)=>`<div class="item"><div><b>${x.date}</b><small>${x.units?x.units.toFixed(2)+' kWh · '+money(x.cost,curOf(x)):'Meter reading'}${x.balance!==null?' · balance '+x.balance+' kWh':''}</small></div><div class="amount">${x.units?money(x.cost/x.units,curOf(x))+'/kWh':''}<br>${del('tokens',i)}</div></div>`).join(''):'<div class="empty">Nothing logged yet.</div>'}
+function renderShifts(){const s=mine(db.shifts).filter(x=>x.date.slice(0,7)===today().slice(0,7)),gross=s.reduce((a,x)=>a+x.pay,0),net=s.reduce((a,x)=>a+x.pay-x.transport-x.other,0);$('grossMonth').textContent=money(gross);$('netMonth').textContent=money(net);$('workedMonth').textContent=s.filter(x=>x.status==='Worked').length;$('cancelMonth').textContent=s.filter(x=>x.status==='Cancelled').length;
+ const all=db.shifts.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+ $('shiftList').innerHTML=all.length?all.slice(0,31).map(([x,i])=>{const c=curOf(x),n=x.pay-x.transport-x.other;return `<div class="item"><div><b>${x.date} · ${x.status}</b><small>${escapeHTML(x.note||'')}${x.hours?' · '+x.hours+' hrs':''}<br>Gross ${money(x.pay,c)} · Travel ${money(x.transport,c)} · Other ${money(x.other,c)}</small></div><div class="amount ${n<0?'bad':'good'}">${money(n,c)}<br>${del('shifts',i)}</div></div>`}).join(''):'<div class="empty">No workdays logged yet.</div>'}
+function renderPrices(){$('priceList').innerHTML=db.prices.length?db.prices.slice(0,30).map(x=>`<div class="item"><div><b>${escapeHTML(x.product)} <span class="pill">${escapeHTML(x.size||'')}</span></b><small>${escapeHTML(x.shop||'Shop not entered')} · ${escapeHTML(x.area)} · ${x.date}</small></div><div class="amount">${money(x.amount,curOf(x))}<br>${del('prices',db.prices.indexOf(x))}</div></div>`).join(''):'<div class="empty">No prices saved yet.</div>'}
+function renderBulk(){$('bulkList').innerHTML=db.bulk.length?db.bulk.map((x,i)=>`<div class="item"><div><b>${escapeHTML(x.product)}</b><small>Target: ${x.qty} · ${escapeHTML(x.area)} · Created ${x.date}<br>${escapeHTML(x.notes||'No extra notes')}<br><span class="pill">${x.interested} interest(s) recorded on this device</span></small><div class="actions"><button class="secondary" onclick="interest(${i})">+ Record interest</button></div></div><div class="amount">${x.price?money(x.price,curOf(x)):'Price TBC'}<br>${del('bulk',i)}</div></div>`).join(''):'<div class="empty">No group-buy ideas yet.</div>'}
+function interest(i){db.bulk[i].interested++;save()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){renderPower();renderShifts();renderPrices();renderBulk();$('homeTokens').textContent=db.tokens.length;$('homePrices').textContent=db.prices.length;$('homeBulk').textContent=db.bulk.length;let m=today().slice(0,7),net=mine(db.shifts).filter(x=>x.date.slice(0,7)===m).reduce((a,x)=>a+x.pay-x.transport-x.other,0);$('homePay').textContent=money(net)}
+function clearData(which){if(confirm('Delete all '+which+' records saved in this app on this device? This cannot be undone.')){db[which]=[];save()}}
+function exportCSV(which){let rows=db[which];if(!rows.length){alert('There is nothing to export yet.');return}let keys=[...new Set(rows.flatMap(x=>Object.keys(x)))],csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/^(?=[=+@\t])/,"'").replace(/"/g,'""')+'"').join(','))].join('\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hustle-home-'+which+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+render();calcSolar();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
